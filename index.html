@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simple Calculator</title>
-  <link rel="stylesheet" href="calculator.css">
 
   <style>
 
@@ -23,7 +22,9 @@
     .buttons-container {
       display: flex;
       justify-content: center;
-      gap: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 10px;
     } 
 
     button.ops {
@@ -52,9 +53,10 @@
       justify-content: center;
     }
     .resetBtn {
-      position: fixed;
+      position: static;
       bottom: 20px;
       padding: 10px 12px;
+      margin-top: 20px;
       font-size: 16px;
       font-weight: 700;
       background-color: green;
