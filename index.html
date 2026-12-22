@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="calculator.css">
+
+  <style>
+
+
+    h1 {
+      text-align: center;
+      color: green;
+    }
+
+    div.input-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .buttons-container {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    } 
+
+    button.ops {
+      background-color: green;
+      color: white;
+      font-weight: 700;
+      border: none;
+      padding:16px 15px;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    input {
+      padding: 12px;
+      font-size: 16px;
+    }
+
+    label {
+      margin-right: 3px;
+      font-weight: 700;
+      color: green;
+    }
+
+    #reset-container {
+      display: flex;
+      justify-content: center;
+    }
+    .resetBtn {
+      position: fixed;
+      bottom: 20px;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      background-color: green;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+
+    button.clearInput {
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight : 700;
+      background-color: green;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      }
+    .result-cont {
+      display: flex;
+      justify-content: center;
+      background-color: green;
+      padding: 18px 16px;
+      color: gold;
+      font-weight: 700;
+      text-wrap: wrap;
+      text-align: center;
+      border-radius: 4px;
+    }
+    
+      /* ===== PHONE VIEW ===== */
+@media (max-width: 480px) {
+  .input-container {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  input {
+    width: 90%;
+  }
+
+  .buttons-container {
+    text-wrap: wrap;
+    padding: 0 10px;
+  }
+
+  button.ops {
+    padding: 10px 12px;
+    font-size: 16px;
+    flex: 1;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <h1>Simple Calculator</h1>
+
+  <div class="input-container">
+    <label for="firstInput">Input 1:</label>
+    <input type="number" id="firstInput" placeholder="Enter first number">
+  </div>
+
+  <div class="input-container">
+    <label for="secondInput">Input 2:</label>
+    <input type="number" id="secondInput" placeholder="Enter second number">
+  </div>
+
+  <div class="buttons-container">
+    <button onclick="calculate('add')" class="ops">Add</button>
+    <button onclick="calculate('subtract')" class="ops">Subtract</button>
+    <button onclick="calculate('multiply')" class="ops">Multiply</button>
+    <button onclick="calculate('divide')" class="ops">Divide</button>
+  </div>
+
+  <p id="result"></p>
+  <div id="showMessage"></div>
+  
+  <div id="reset-container">
+  <button class="resetBtn">Reset Input</button>
+  </div>
+  
+<script>
+  const firstInput = document.getElementById("firstInput");
+  const secondInput = document.getElementById("secondInput");
+  const result = document.getElementById("result");
+  const showMessage = document.getElementById("showMessage");
+  const resetBtn = document.querySelector(".resetBtn");
+
+  // ONE helper instead of repeating validation 4 times
+  function getNumbers() {
+    if (firstInput.value === "" && secondInput.value === "") {
+      alert("Input 1 & Input 2 are empty. Please, fill in the fields.");
+      return null;
+    }
+    if (firstInput.value === "") {
+      alert("Input 1 is empty. Enter a number.");
+      return null;
+    }
+    if (secondInput.value === "") {
+      alert("Input 2 is empty. Enter a number.");
+      return null;
+    }
+    return [Number(firstInput.value), Number(secondInput.value)];
+  }
+
+  function calculate(operation) {
+    const numbers = getNumbers();
+    if (!numbers) return; // stop if validation failed
+
+    const [a, b] = numbers;
+    let answer, symbol;
+
+    if (operation === 'add') { answer = a + b; symbol = '+'; }
+    if (operation === 'subtract') { answer = a - b; symbol = '-'; }
+    if (operation === 'multiply') { answer = a * b; symbol = 'x'; }
+    if (operation === 'divide') {
+      if (b === 0) {
+        alert("Cannot divide by zero!");
+        return;
+      }
+      answer = a / b; symbol = '/';
+    }
+
+    result.innerHTML = `<div class="result-cont">Answer (${a} ${symbol} ${b}) = ${answer}</div>`;
+  }
+
+  resetBtn.addEventListener("click", function () {
+    showMessage.innerHTML = `
+      <span style="color: red; font-weight: 700; font-size: 15px;">Select the input to reset:</span>
+      <button onclick="clearInput('one')" class="clearInput">Input 1</button>
+      <button onclick="clearInput('two')"
+      class="clearInput">Input 2</button>`;
+  });
+
+  function clearInput(which) {
+    const input = which === 'one' ? firstInput : secondInput;
+    const label = which === 'one' ? 'Input 1' : 'Input 2';
+
+    if (input.value === "") {
+      alert(`Can't reclear an empty input. ${label}!`);
+      return; // FIX: don't clear result if nothing was cleared
+    }
+
+    input.value = "";
+    showMessage.innerHTML = "";
+    result.textContent = "";
+  }
+</script>
+</body>
+</html>
